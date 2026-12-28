@@ -3,8 +3,18 @@
 #include "model.h"
 #include "simulator.h"
 #include "bracket.h"
+#include "exact.h"
 
 int main() {
+    ProbTable small = {
+    {0.5, 0.8, 0.6, 0.7},
+    {0.2, 0.5, 0.5, 0.5},
+    {0.4, 0.5, 0.5, 0.6},
+    {0.3, 0.5, 0.4, 0.5}
+    };
+    for (const auto& row : exactOdds(small)) {
+        std::cout << row[1] << " " << row[2] << "\n";
+    }
     const int numSims = 1000000;
     std::mt19937_64 rng(42);
     int numTeams = 64;
