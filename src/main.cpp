@@ -19,6 +19,9 @@ int main() {
     std::mt19937_64 rng(42);
     int numTeams = 64;
     std::vector<double> ratings(numTeams, 1500.0);
+    for (int t = 0; t < numTeams; t++) {
+        ratings[t] = 1800 - 10 * t;   // team 0 is best, team 63 is worst
+    }
     ProbTable probs = buildProbTable(ratings, 400.0);
     std::vector<TeamId> winners(numTeams - 1);
     int numRounds = roundOf(numTeams - 2, numTeams);
